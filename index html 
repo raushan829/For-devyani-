@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0,
+               maximum-scale=1.0, user-scalable=no">
+
+<title>For Devyani 🌹</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html,body{
+    width:100%;
+    height:100%;
+    overflow:hidden;
+}
+
+body{
+    background:#050207;
+    font-family:Georgia,serif;
+    color:white;
+}
+
+/* ROTATE SCREEN */
+#rotate{
+    position:fixed;
+    inset:0;
+    z-index:100;
+    background:#050207;
+    display:none;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+}
+
+.rotate-content{
+    font-size:22px;
+    line-height:1.7;
+}
+
+.phone{
+    font-size:55px;
+    margin-bottom:10px;
+}
+
+/* MAIN SCENE */
+#scene{
+    position:relative;
+    width:100vw;
+    height:100vh;
+    overflow:hidden;
+
+    background:
+        radial-gradient(
+            circle at 50% 75%,
+            rgba(255,40,80,.18),
+            transparent 35%
+        ),
+        linear-gradient(
+            to bottom,
+            #030208,
+            #10050d 70%,
+            #020105
+        );
+}
+
+/* TITLE */
+#title{
+    position:absolute;
+    top:10%;
+    left:50%;
+
+    transform:translateX(-50%);
+
+    white-space:nowrap;
+
+    font-size:clamp(32px,5vw,65px);
+
+    letter-spacing:4px;
+
+    text-shadow:
+        0 0 10px #ff6d91,
+        0 0 25px #ff315f,
+        0 0 50px #b5123d;
+
+    animation:titleIn 2s ease forwards;
+}
+
+@keyframes titleIn{
+
+    from{
+        opacity:0;
+        transform:
+            translateX(-50%)
+            translateY(20px)
+            scale(.8);
+    }
+
+    to{
+        opacity:1;
+        transform:
+            translateX(-50%)
+            translateY(0)
+            scale(1);
+    }
+}
+
+/* STARS */
+.star{
+    position:absolute;
+
+    width:2px;
+    height:2px;
+
+    background:white;
+
+    border-radius:50%;
+
+    opacity:.5;
+
+    animation:twinkle 2.5s infinite alternate;
+}
+
+@keyframes twinkle{
+
+    from{
+        opacity:.15;
+    }
+
+    to{
+        opacity:.8;
+        transform:scale(1.5);
+    }
+}
+
+/* ROSE */
+.rose{
+    position:absolute;
+
+    bottom:-20px;
+
+    width:10px;
+    height:0;
+
+    transform-origin:bottom;
+
+    animation:grow 3.5s ease-out forwards;
+}
+
+@keyframes grow{
+
+    from{
+        height:0;
+    }
+
+    to{
+        height:48vh;
+    }
+}
+
+/* STEM */
+.stem{
+    position:absolute;
+
+    bottom:0;
+    left:50%;
+
+    width:5px;
+    height:100%;
+
+    transform:translateX(-50%);
+
+    border-radius:10px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #163719,
+            #6bad54,
+            #18391b
+        );
+}
+
+/* LEAVES */
+.leaf{
+    position:absolute;
+
+    width:45px;
+    height:19px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #6aaa54,
+            #183b1d
+        );
+
+    box-shadow:
+        0 0 8px rgba(80,180,70,.5);
+
+    border-radius:
+        100% 0 100% 0;
+}
+
+.leaf-left{
+    left:-37px;
+    bottom:32%;
+    transform:rotate(-25deg);
+}
+
+.leaf-right{
+    right:-37px;
+    bottom:50%;
+    transform:
+        rotate(25deg)
+        scaleX(-1);
+}
+
+/* FLOWER */
+.flower{
+    position:absolute;
+
+    left:50%;
+    top:-8px;
+
+    width:80px;
+    height:80px;
+
+    transform:
+        translateX(-50%)
+        scale(0);
+
+    animation:
+        bloom 2.2s
+        2.8s
+        cubic-bezier(.2,.9,.2,1)
+        forwards;
+}
+
+@keyframes bloom{
+
+    to{
+        transform:
+            translateX(-50%)
+            scale(1);
+    }
+}
+
+/* PETALS */
+.petal{
+    position:absolute;
+
+    left:50%;
+    top:50%;
+
+    width:32px;
+    height:50px;
+
+    transform-origin:
+        50% 100%;
+
+    background:
+        radial-gradient(
+            circle at 45% 25%,
+            #ff9aaa,
+            #e82e55 55%,
+            #850f2c
+        );
+
+    border-radius:
+        70% 35% 65% 35%;
+
+    box-shadow:
+        0 0 13px
+        rgba(255,50,90,.6);
+}
+
+.petal:nth-child(1){
+    transform:
+        translate(-50%,-100%)
+        rotate(0deg);
+}
+
+.petal:nth-child(2){
+    transform:
+        translate(-50%,-100%)
+        rotate(72deg);
+}
+
+.petal:nth-child(3){
+    transform:
+        translate(-50%,-100%)
+        rotate(144deg);
+}
+
+.petal:nth-child(4){
+    transform:
+        translate(-50%,-100%)
+        rotate(216deg);
+}
+
+.petal:nth-child(5){
+    transform:
+        translate(-50%,-100%)
+        rotate(288deg);
+}
+
+/* FLOWER CENTER */
+.center{
+    position:absolute;
+
+    left:50%;
+    top:50%;
+
+    width:25px;
+    height:25px;
+
+    transform:
+        translate(-50%,-50%);
+
+    border-radius:50%;
+
+    background:#ffb52d;
+
+    box-shadow:
+        0 0 15px #ffb52d,
+        0 0 30px #ff7b22;
+}
+
+/* FLOATING PARTICLES */
+.particle{
+    position:absolute;
+
+    border-radius:50%;
+
+    background:#ff7190;
+
+    box-shadow:
+        0 0 10px #ff7190;
+
+    animation:
+        floatUp
+        linear
+        infinite;
+}
+
+@keyframes floatUp{
+
+    from{
+        transform:
+            translateY(20px);
+
+        opacity:0;
+    }
+
+    15%{
+        opacity:.8;
+    }
+
+    to{
+        transform:
+            translateY(-105vh);
+
+        opacity:0;
+    }
+}
+
+/* START SCREEN */
+#start{
+    position:fixed;
+
+    inset:0;
+
+    z-index:200;
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    background:
+        rgba(3,2,7,.96);
+
+    transition:
+        opacity .5s;
+}
+
+.start-button{
+
+    border:
+        1px solid
+        rgba(255,150,170,.6);
+
+    background:
+        rgba(130,15,45,.35);
+
+    color:white;
+
+    padding:
+        16px 35px;
+
+    border-radius:50px;
+
+    font-size:18px;
+
+    letter-spacing:2px;
+
+    box-shadow:
+        0 0 30px
+        rgba(255,45,90,.4);
+
+    cursor:pointer;
+}
+
+/* GROUND */
+.ground{
+    position:absolute;
+
+    left:0;
+    bottom:0;
+
+    width:100%;
+    height:18%;
+
+    background:
+        linear-gradient(
+            transparent,
+            #020105 40%
+        );
+}
+
+/* PORTRAIT MODE */
+@media (orientation:portrait){
+
+    #rotate{
+        display:flex;
+    }
+
+}
+
+/* LANDSCAPE MODE */
+@media (orientation:landscape){
+
+    #rotate{
+        display:none;
+    }
+
+}
+</style>
+</head>
+
+
+<body>
+
+<!-- ROTATE MESSAGE -->
+<div id="rotate">
+
+    <div class="rotate-content">
+
+        <div class="phone">
+            ↔️
+        </div>
+
+        <b>Please rotate your phone</b>
+
+        <br>
+
+        Landscape mode mein dekho 🌹
+
+    </div>
+
+</div>
+
+
+<!-- MAIN SCENE -->
+<div id="scene">
+
+    <!-- TITLE -->
+    <div id="title">
+        For Devyani
+    </div>
+
+    <!-- GROUND -->
+    <div class="ground"></div>
+
+</div>
+
+
+<!-- START BUTTON -->
+<div id="start">
+
+    <button class="start-button">
+        🌹 Tap to Begin 🎵
+    </button>
+
+</div>
+
+
+<!-- MUSIC -->
+<audio
+    id="music"
+    loop
+    preload="auto">
+
+    <source
+        src="leberch-love-story-437006.mp3"
+        type="audio/mpeg">
+
+</audio>
+
+
+<script>
+
+/* =========================
+   STARS
+========================= */
+
+const scene =
+    document.getElementById("scene");
+
+for(let i=0;i<100;i++){
+
+    const star =
+        document.createElement("div");
+
+    star.className="star";
+
+    star.style.left =
+        Math.random()*100+"%";
+
+    star.style.top =
+        Math.random()*90+"%";
+
+    star.style.animationDelay =
+        Math.random()*3+"s";
+
+    scene.appendChild(star);
+}
+
+
+/* =========================
+   ROSE FUNCTION
+========================= */
+
+function createRose(
+    position,
+    delay,
+    scale
+){
+
+    const rose =
+        document.createElement("div");
+
+    rose.className="rose";
+
+    rose.style.left =
+        position+"%";
+
+    rose.style.animationDelay =
+        delay+"s";
+
+    rose.style.transform =
+        `scaleX(${scale})`;
+
+    rose.innerHTML = `
+
+        <div class="stem">
+
+            <i class="leaf leaf-left"></i>
+
+            <i class="leaf leaf-right"></i>
+
+            <div class="flower">
+
+                <i class="petal"></i>
+                <i class="petal"></i>
+                <i class="petal"></i>
+                <i class="petal"></i>
+                <i class="petal"></i>
+
+                <i class="center"></i>
+
+            </div>
+
+        </div>
+    `;
+
+    scene.appendChild(rose);
+}
+
+
+/* =========================
+   ROSES
+========================= */
+
+createRose(50,0,1);
+
+createRose(38,.5,.75);
+
+createRose(62,.8,.8);
+
+createRose(27,1.1,.55);
+
+createRose(73,1.4,.6);
+
+createRose(15,1.7,.42);
+
+createRose(85,1.9,.45);
+
+
+/* =========================
+   FLOATING PARTICLES
+========================= */
+
+for(let i=0;i<40;i++){
+
+    const particle =
+        document.createElement("div");
+
+    particle.className="particle";
+
+    const size =
+        2 + Math.random()*4;
+
+    particle.style.width =
+        size+"px";
+
+    particle.style.height =
+        size+"px";
+
+    particle.style.left =
+        Math.random()*100+"%";
+
+    particle.style.bottom =
+        (-5 + Math.random()*15)+"%";
+
+    particle.style.animationDelay =
+        Math.random()*7+"s";
+
+    particle.style.animationDuration =
+        (5 + Math.random()*6)+"s";
+
+    scene.appendChild(particle);
+}
+
+
+/* =========================
+   MUSIC
+========================= */
+
+const start =
+    document.getElementById("start");
+
+const music =
+    document.getElementById("music");
+
+
+start.addEventListener(
+    "click",
+    function(){
+
+        music.play().catch(
+            function(){}
+        );
+
+        start.style.opacity="0";
+
+        setTimeout(
+            function(){
+
+                start.remove();
+
+            },
+            500
+        );
+
+    },
+    {once:true}
+);
+
+</script>
+
+</body>
+</html>
